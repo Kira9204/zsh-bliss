@@ -15,10 +15,6 @@ if command -v bat > /dev/null 2>&1; then
   alias cat="bat --paging=never --style=plain"
 fi
 
-blk() {
-  lsblk -o NAME,SIZE,FSTYPE,TYPE,UUID,MODEL,SERIAL
-}
-
 alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
@@ -357,9 +353,34 @@ system-update() {
   fi
 }
 
-kde-windows() {
-  qdbus-qt6 org.kde.KWin /KWin org.kde.KWin.showDebugConsole
+gradle-refresh() {
+  local gradle_command=gradle
+  [[ -f ./gradlew ]] && gradle_command=./gradlew
+  "$gradle_command" --rerun-tasks clean build --refresh-dependencies -x test
 }
-kde-window-query() {
-  qdbus-qt6 org.kde.KWin /KWin queryWindowInfo
+gradle-refresh-test() {
+  local gradle_command=gradle
+  [[ -f ./gradlew ]] && gradle_command=./gradlew
+  "$gradle_command" --rerun-tasks clean build --refresh-dependencies
+}
+gradle-run() {
+  local gradle_command=gradle
+  [[ -f ./gradlew ]] && gradle_command=./gradlew
+  "$gradle_command" bootRun "$@"
+}
+
+maven-refresh() {
+  local maven_command=mvn
+  [[ -f ./mvnw ]] && maven_command=./mvnw
+  "$maven_command" -U clean verify -DskipTests
+}
+maven-refresh-test() {
+  local maven_command=mvn
+  [[ -f ./mvnw ]] && maven_command=./mvnw
+  "$maven_command" -U clean verify
+}
+maven-run() {
+  local maven_command=mvn
+  [[ -f ./mvnw ]] && maven_command=./mvnw
+  "$maven_command" spring-boot:run "$@"
 }
