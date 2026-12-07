@@ -2,9 +2,11 @@
 setopt PROMPT_SUBST
 
 list-colors() {
-for color in {0..255}; do
-  print -Pn "%K{$color}      %k ${(l:3:: :)color}  "
-  (( (color + 1) % 6 == 0 )) && print
+  for i in {0..255}; do
+  printf "\e[38;5;${i}m%3d " "${i}"
+  if ((i == 15)) || ((i > 15)) && (((i - 15) % 12 == 0)); then
+    echo
+  fi
 done
 }
 # %F{color} sets foreground color
@@ -15,17 +17,17 @@ done
 # If you are using Visual Studio Code:
 # "terminal.integrated.minimumContrastRatio": 1
 
-local COLOR_FOREGROUND_PRIMARY="015"
+local COLOR_FOREGROUND_PRIMARY="255"
 local COLOR_BACKGROUND_HOST="166"
 local COLOR_BACKGROUND_USER_ROOT="052"
 local COLOR_BACKGROUND_PATH="021"
 local COLOR_BACKGROUND_TIME="240"
-local COLOR_BACKGROUND_EXIT_CODE_SUCCESS="30"
-local COLOR_BACKGROUND_EXIT_CODE_FAILURE="198"
+local COLOR_BACKGROUND_EXIT_CODE_SUCCESS="22"
+local COLOR_BACKGROUND_EXIT_CODE_FAILURE="052"
 local COLOR_BACKGROUND_BRANCH_SYNCED="028"
-local COLOR_BACKGROUND_BRANCH_NOT_SYNCED="136"
+local COLOR_BACKGROUND_BRANCH_NOT_SYNCED="130"
 local COLOR_BACKGROUND_JAVA="130"
-local COLOR_BACKGROUND_NODE="003"
+local COLOR_BACKGROUND_NODE="178"
 
 # Save the last command execution time
 local last_cmd_time=""
