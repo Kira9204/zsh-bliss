@@ -1,3 +1,0 @@
-timeout() {
-  sleep "$1"
-}

@@ -31,4 +31,3 @@ alias zfgrep='zfgrep --color=auto'
 alias zgrep='zgrep --color=auto'
 
 alias vi=vim
-alias which='alias | /usr/bin/which --tty-only --read-alias --show-tilde --show-dot'

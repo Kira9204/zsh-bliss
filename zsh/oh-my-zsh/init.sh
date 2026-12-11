@@ -3,11 +3,6 @@ export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME="kira"
 
-# Skip all aliases, in lib files and enabled plugins
-zstyle ':omz:*' aliases no
-# Skip only the aliases from the git plugin
-#zstyle ':omz:plugins:git' aliases no
-
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="true"
 
@@ -63,10 +58,6 @@ ZSH_CUSTOM=$HOME/.zsh/oh-my-zsh/custom
 # Example format: plugins=(rails git textmate ruby lighthouse)
 #
 # https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins
-# Install autosuggestions with
-# git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-# Install syntax highlighting
-# git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 # Colorize completions using default `ls` colors.
 zstyle ":completion:*" list-colors "$LS_COLORS"
@@ -78,26 +69,3 @@ plugins=(zsh-autosuggestions zsh-syntax-highlighting)
 # Skip all aliases, in lib files and enabled plugins
 zstyle ':omz:*' aliases no
 # Skip only the aliases from the git plugin
-zstyle ':omz:plugins:git' aliases no
-
-source $ZSH/oh-my-zsh.sh
-
-omz-install() {
-  echo "Installing oh-my-zsh plugins..."
-  git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-}
-
-# Updates oh-my-zsh and custom plugins
-omz-update() {
-  echo "Updating oh-my-zsh..."
-  cd "$ZSH" && git reset --hard HEAD && git pull
-  echo "Updating custom plugins..."
-  cd "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" && echo "Updating zsh-syntax-highlighting..." && git reset --hard HEAD && git pull
-  cd "$ZSH_CUSTOM/plugins/zsh-autosuggestions" && echo "Updating zsh-autosuggestions..." && git reset --hard HEAD && git pull
-}
-
-if [ ! -d "$ZSH_CUSTOM/plugins/zsh-autosuggestions" ] && [ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ]; then
-  echo "Neither zsh-autosuggestions nor zsh-syntax-highlighting is installed in $ZSH_CUSTOM/plugins"
-  echo 'Install these manually, or run "omz-install" to automatically install them'
-fi
