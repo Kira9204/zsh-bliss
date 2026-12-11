@@ -19,6 +19,17 @@ Copy the files
 - `cp etc/vimrc /etc/vimrc`
 - `cp gitconfig ~/.gitconfig`
 
+## Updating
+
+Run `zsh-update` to download the latest configuration from this repository and
+copy its `zsh/` contents into `~/.zsh`. This requires `git` and `rsync`.
+Matching files are overwritten, but `~/.zsh/export_secrets` is left untouched
+and local-only files are retained. Other configuration files, such as `~/.zshrc`
+and Neovim settings, are not updated.
+
+After a successful copy, `zsh-update` runs `omz-update` to install or update
+Oh My Zsh and its plugins. Start a new shell to load the updated configuration.
+
 Screenshots:  
 
 History completion

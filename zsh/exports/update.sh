@@ -3,6 +3,35 @@ nvim-update() {
   nvim --headless "+Lazy! sync" +qa
 }
 
+zsh-update() {
+  local tool temp_dir
+
+  for tool in "git" "rsync"; do
+    if ! command -v "$tool" > /dev/null 2>&1; then
+      echo "Cannot update zsh: $tool is not installed." >&2
+      return 1
+    fi
+  done
+
+  (
+    temp_dir=$(mktemp -d) || exit $?
+    trap 'rm -rf -- "$temp_dir" || exit $?' EXIT
+
+    echo "Downloading zsh-bliss..."
+    git clone --depth 1 https://github.com/Kira9204/zsh-bliss.git "$temp_dir/repo" || exit $?
+
+    if [[ ! -d "$temp_dir/repo/zsh" ]]; then
+      echo "Cannot update zsh: the repository does not contain a zsh directory." >&2
+      exit 1
+    fi
+
+    echo "Updating $HOME/.zsh..."
+    rsync -a --exclude='/export_secrets' "$temp_dir/repo/zsh/" "$HOME/.zsh/"
+  ) || return $?
+
+  omz-update
+}
+
 system-update() {
   case "$(uname -s)" in
     Linux)
