@@ -28,6 +28,8 @@ local COLOR_BACKGROUND_BRANCH_SYNCED="028"
 local COLOR_BACKGROUND_BRANCH_NOT_SYNCED="130"
 local COLOR_BACKGROUND_JAVA="166"
 local COLOR_BACKGROUND_NODE="178"
+local COLOR_BACKGROUND_RUST="94"
+local COLOR_BACKGROUND_GO="031"
 
 # Save the last command execution time
 local last_cmd_time=""
@@ -169,9 +171,48 @@ segment_node() {
 
 }
 
+segment_rust() {
+  if ! command -v rustc > /dev/null 2>&1; then
+    return
+  fi
+
+  local matched_file=false
+  if find . -maxdepth 1 -name "*.rs" -type f -print -quit 2> /dev/null | grep -q .; then
+    matched_file=true
+  fi
+
+  if [[ -f Cargo.toml || -f Cargo.lock || -f rust-toolchain.toml || -f rust-toolchain || $matched_file == true ]]; then
+    local version
+    version=$(rustc --version 2> /dev/null) || return
+    version=${version#rustc }
+    print "%K{$COLOR_BACKGROUND_RUST} RUST ${version%% *} %k"
+  fi
+}
+
+segment_go() {
+  if ! command -v go > /dev/null 2>&1; then
+    return
+  fi
+
+  local matched_file=false
+  if find . -maxdepth 1 -name "*.go" -type f -print -quit 2> /dev/null | grep -q .; then
+    matched_file=true
+  fi
+
+  if [[ -f go.mod || -f go.work || -f go.sum || $matched_file == true ]]; then
+    local version
+    version=$(go version 2> /dev/null) || return
+    version=${version#go version }
+    version=${version#go}
+    print "%K{$COLOR_BACKGROUND_GO} GO ${version%% *} %k"
+  fi
+}
+
 segment_programming_language() {
   segment_java
   segment_node
+  segment_rust
+  segment_go
 }
 
 segment_time() {

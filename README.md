@@ -88,6 +88,14 @@ Git repo NodeJS project
 Uses `if [[ -f package.json || $has_js_ts_files == true ]]; then` on the top level only
 ![repo-nodejs.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/repo-nodejs.png)  
 
+Rust projects show `RUST <version>` from `rustc --version` when the current directory contains
+`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `rust-toolchain`, or a `*.rs` file.
+Requires `rustc` to be available and working. Detection checks the top level only.
+
+Go projects show `GO <version>` from `go version` when the current directory contains
+`go.mod`, `go.work`, `go.sum`, or a `*.go` file.
+Requires `go` to be available and working. Detection checks the top level only.
+
 Program exit code
 ![exit-code.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/exit-code.png)  
 
