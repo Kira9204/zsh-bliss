@@ -1,4 +1,5 @@
 # zsh-bliss
+
 Linux+Mac+Windows custom configurations and themes i use on my work and private machines.  
 Lots of useful aliases for developers are included!  
 Includes configuration for tools like VIM and Neovim too.
@@ -18,14 +19,14 @@ Existing files are backed up beside the originals with a `.bak.<timestamp>` suff
 before changes; directory updates retain local-only files, including Zsh secrets
 and downloaded plugins. You can also decline each existing configuration update.
 
-| Component | Destination |
-| --- | --- |
-| Fonts | Linux: `${XDG_DATA_HOME:-~/.local/share}/fonts`; macOS: `~/Library/Fonts`; Windows: `%LOCALAPPDATA%/Microsoft/Windows/Fonts` (registered for the current user) |
-| Zsh | `~/.zsh` |
-| Zsh startup | `~/.zshrc`: choose append, replace, or skip; sources `"$HOME/.zsh/init.sh"` |
-| Neovim | `~/conf/nvim`; a small `init.lua` loader in Neovim's normal configuration directory loads these files |
-| Vim | `~/.vimrc`, or choose `/etc/vimrc` on Linux; native Windows uses `~/_vimrc` |
-| Git | `~/.gitconfig`; preserves your current Git name/email and removes template placeholders |
+| Component   | Destination                                                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fonts       | Linux: `${XDG_DATA_HOME:-~/.local/share}/fonts`; macOS: `~/Library/Fonts`; Windows: `%LOCALAPPDATA%/Microsoft/Windows/Fonts` (registered for the current user) |
+| Zsh         | `~/.zsh`                                                                                                                                                       |
+| Zsh startup | `~/.zshrc`: choose append, replace, or skip; sources `"$HOME/.zsh/init.sh"`                                                                                    |
+| Neovim      | `~/conf/nvim`; a small `init.lua` loader in Neovim's normal configuration directory loads these files                                                          |
+| Vim         | `~/.vimrc`, or choose `/etc/vimrc` on Linux; native Windows uses `~/_vimrc`                                                                                    |
+| Git         | `~/.gitconfig`; preserves your current Git name/email and removes template placeholders                                                                        |
 
 The Neovim loader respects `XDG_CONFIG_HOME` and `NVIM_APPNAME`, and uses
 `%LOCALAPPDATA%/nvim` on native Windows by default, following
@@ -66,38 +67,52 @@ and Neovim settings, are not updated.
 After a successful copy, `zsh-update` runs `omz-update` to install or update
 Oh My Zsh and its plugins. Start a new shell to load the updated configuration.
 
-Screenshots:  
+## Screenshots
 
-History completion
-![history-completion.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/history-completion.png)
+### Command autocomplete
 
-Tab completion
-![tab-completion.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/tab-completion.png)
+![Command autocomplete with a suggestion from shell history](screenshots/autocomplete.png)
 
-Git repo clean
-![repo-clean.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/repo-clean.png)
+### File and directory completion
 
-Git repo modified
-![repo-modified.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/repo-modified.png)  
+![Tab completion showing available files and directories](screenshots/autocomplete-file.png)
 
-Git repo Java project  
+### Directory listing
+
+![Directory listing with file and folder icons](screenshots/ls.png)
+
+### Java project
+
 Uses `if [[ -f pom.xml || -f build.gradle || -f build.gradle.kts || -f gradle.properties || -f settings.gradle || $has_jar_files == true ]]; then` on the top level only
-![repo-java.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/repo-java.png)  
 
-Git repo NodeJS project  
+![Shell prompt in a Java project](screenshots/java.png)
+
+### Node.js project
+
 Uses `if [[ -f package.json || $has_js_ts_files == true ]]; then` on the top level only
-![repo-nodejs.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/repo-nodejs.png)  
+
+![Shell prompt in a Node.js project](screenshots/nodejs.png)
+
+### Rust project
 
 Rust projects show `RUST <version>` from `rustc --version` when the current directory contains
 `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `rust-toolchain`, or a `*.rs` file.
 Requires `rustc` to be available and working. Detection checks the top level only.
 
+![Shell prompt showing the Rust version in a Rust project](screenshots/rust.png)
+
+### Go project
+
 Go projects show `GO <version>` from `go version` when the current directory contains
 `go.mod`, `go.work`, `go.sum`, or a `*.go` file.
 Requires `go` to be available and working. Detection checks the top level only.
 
-Program exit code
-![exit-code.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/exit-code.png)  
+![Shell prompt showing the Go version in a Go project](screenshots/go.png)
 
-Neovim
-![nvim.png](https://raw.githubusercontent.com/Kira9204/zsh-bliss/refs/heads/master/screenshots/nvim.png)  
+### Non-zero exit status
+
+![Shell prompt after a command exits with a non-zero status](screenshots/non-0-exit.png)
+
+### Command timer
+
+![Shell prompt showing the elapsed time for a command](screenshots/timer.png)
