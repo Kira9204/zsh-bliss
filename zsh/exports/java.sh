@@ -17,13 +17,13 @@ _set_java_home() {
     unset JAVA_HOME
     java_path=$(builtin whence -p java) || return 0
     if ! java_settings=$("$java_path" -XshowSettings:properties -version 2>&1); then
-      print -ru2 -- "java.sh: could not query $java_path: $java_settings"
+      print -u2 "java.sh: could not query $java_path: $java_settings"
       return 1
     fi
-    java_home=$(print -r -- "$java_settings" | sed -n 's/^[[:space:]]*java\.home = //p') || return $?
+    java_home=$(print "$java_settings" | sed -n 's/^[[:space:]]*java\.home = //p') || return $?
     java_home="${java_home%$'\r'}"
     if [[ -z "$java_home" ]]; then
-      print -ru2 -- "java.sh: $java_path did not report java.home"
+      print -u2 "java.sh: $java_path did not report java.home"
       return 1
     fi
   fi
@@ -32,7 +32,7 @@ _set_java_home() {
     cygwin* | msys* | mingw*) java_home=$(cygpath -m "$java_home") || return $? ;;
   esac
   if [[ ! -x "$java_home/bin/java" ]]; then
-    print -ru2 -- "java.sh: no java in $java_home/bin"
+    print -u2 "java.sh: no java in $java_home/bin"
     return 1
   fi
   export JAVA_HOME="$java_home"

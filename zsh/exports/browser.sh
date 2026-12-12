@@ -49,7 +49,7 @@ _browser_find() {
       )
       ;;
     *)
-      echo "browser: unsupported operating system: $os" >&2
+      print -u2 "browser: unsupported operating system: $os"
       return 1
       ;;
   esac
@@ -63,11 +63,11 @@ _browser_find() {
   done
 
   if [[ -z "$browser" ]]; then
-    echo "browser: no Brave Origin, Brave or Google Chrome installation found." >&2
+    print -u2 "browser: no Brave Origin, Brave or Google Chrome installation found."
     return 1
   fi
 
-  print -r -- "$browser"
+  print "$browser"
 }
 
 _browser_launch() {
@@ -92,7 +92,7 @@ _browser_launch() {
     args+=(--disable-web-security)
   fi
 
-  echo "browser: launching $executable"
+  print "browser: launching $executable"
   (
     trap '' HUP
     exec "$executable" "${args[@]}" "$@"

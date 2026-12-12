@@ -102,15 +102,15 @@ perm() {
       [[ $p == *r* ]] && out+="read "
       [[ $p == *w* ]] && out+="write "
       [[ $p == *x* ]] && out+="execute"
-      echo "${out%" "}" # trim trailing space
+      print "${out%" "}" # trim trailing space
     }
 
-    echo "$icon $file"
-    echo "   Octal: $octal"
-    echo "   Owner: $owner ($u_perms - $(explain $u_perms))"
-    echo "   Group: $group ($g_perms - $(explain $g_perms))"
-    echo "   Others: $o_perms ($(explain $o_perms))"
-    echo
+    print "$icon $file"
+    print "   Octal: $octal"
+    print "   Owner: $owner ($u_perms - $(explain $u_perms))"
+    print "   Group: $group ($g_perms - $(explain $g_perms))"
+    print "   Others: $o_perms ($(explain $o_perms))"
+    print
   done
 }
 
@@ -124,7 +124,7 @@ st() {
       stat -f "%Sp %Lp %N" "$@"
       ;;
     *)
-      echo "st: unsupported operating system" >&2
+      print -u2 "st: unsupported operating system"
       return 1
       ;;
   esac

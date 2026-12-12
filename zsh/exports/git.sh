@@ -31,7 +31,7 @@ rebase() {
   local target="${1:-}"
 
   if [[ -z "$target" ]]; then
-    echo "Usage: rebase <number|commit>" >&2
+    print -u2 "Usage: rebase <number|commit>"
     return 1
   fi
 
@@ -61,9 +61,9 @@ log() {
       branch_format="%S"
       ;;
     *)
-      echo "Usage:"
-      echo "  log       - Displays the latest 20 commits on your current branch"
-      echo "  log a|all - Displays the latest 20 commits across all refs"
+      print "Usage:"
+      print "  log       - Displays the latest 20 commits on your current branch"
+      print "  log a|all - Displays the latest 20 commits across all refs"
       return 1
       ;;
   esac
@@ -120,7 +120,7 @@ stash() {
 
     add)
       if [[ $# -eq 0 ]]; then
-        echo "Usage: stash add \"name\""
+        print "Usage: stash add \"name\""
         return 1
       fi
 
@@ -138,11 +138,11 @@ stash() {
       ;;
 
     *)
-      echo "Usage:"
-      echo "  stash list            - Lists the current stashes"
-      echo "  stash add \"name\"    - Adds the current stash with a custom name"
-      echo "  stash pop [<number>]  - Pops the top (0) stash, or the stash number if provided"
-      echo "  stash drop [<number>] - Drops the top (0) stash, or the stash number if provided"
+      print "Usage:"
+      print "  stash list            - Lists the current stashes"
+      print "  stash add \"name\"    - Adds the current stash with a custom name"
+      print "  stash pop [<number>]  - Pops the top (0) stash, or the stash number if provided"
+      print "  stash drop [<number>] - Drops the top (0) stash, or the stash number if provided"
       return 1
       ;;
   esac
@@ -150,17 +150,17 @@ stash() {
 
 grm() {
   if [ -z $1 ]; then
-    echo "No argument provided" >&2
+    print -u2 "No argument provided"
     return 1
   fi
-  echo "Removing $1 from the git cache. Make sure this path is in your .gitignore"
+  print "Removing $1 from the git cache. Make sure this path is in your .gitignore"
   git rm --cached "$1"
 }
 
 # Clean up garbage files
 clean() {
   # Remove all .DS_Store files and .idea/.vscode directories recursively
-  echo "Removing all .DS_Store files and .idea/.vscode directories..."
+  print "Removing all .DS_Store files and .idea/.vscode directories..."
 
   # Check if in git repo
   if git rev-parse --git-dir > /dev/null 2>&1; then
@@ -171,5 +171,5 @@ clean() {
 
   find . -type f -name "*.DS_Store" -ls -delete
   find . -type d \( -name ".idea" -o -name ".vscode" \) -prune -print -exec rm -rf {} +
-  echo "Done."
+  print "Done."
 }

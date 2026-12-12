@@ -1,3 +1,6 @@
+# oh-my-zsh fails in strict mode
+set +euo pipefail
+
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -69,3 +72,9 @@ plugins=(zsh-autosuggestions zsh-syntax-highlighting)
 # Skip all aliases, in lib files and enabled plugins
 zstyle ':omz:*' aliases no
 # Skip only the aliases from the git plugin
+
+# Load Oh My Zsh
+source "$ZSH/oh-my-zsh.sh"
+
+# Reset strict mode
+set +euo pipefail

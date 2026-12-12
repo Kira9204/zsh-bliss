@@ -1,1 +1,1 @@
-source ~/.zsh/init.sh
+source "$HOME/.zsh/init.sh"

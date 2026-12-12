@@ -3,11 +3,11 @@ setopt PROMPT_SUBST
 
 list-colors() {
   for i in {0..255}; do
-  printf "\e[38;5;${i}m%3d " "${i}"
-  if ((i == 15)) || ((i > 15)) && (((i - 15) % 12 == 0)); then
-    echo
-  fi
-done
+    printf "\e[38;5;${i}m%3d " "${i}"
+    if ((i == 15)) || ((i > 15)) && (((i - 15) % 12 == 0)); then
+      print
+    fi
+  done
 }
 # %F{color} sets foreground color
 # %K{color} sets background color
@@ -41,7 +41,7 @@ preexec() {
 precmd() {
   last_exit_code=$?
 
-  if [ $cmd_start ]; then
+  if [[ -n ${cmd_start-} ]]; then
     local now=$(($(print -P %D{%s%6.}) / 1000))
     local d_ms=$(($now - $cmd_start))
     local d_s=$((d_ms / 1000))
@@ -67,19 +67,19 @@ precmd() {
     # Clear previous result when hitting Return with no command to execute
     unset cmd_time
   fi
-  last_cmd_time="${cmd_time}"
+  last_cmd_time="${cmd_time-}"
 }
 
 segment_host() {
   if [[ $UID -eq 0 ]]; then
-    echo "%K{$COLOR_BACKGROUND_USER_ROOT} %M ROOT %k"
+    print "%K{$COLOR_BACKGROUND_USER_ROOT} %M ROOT %k"
   else
-    echo "%K{$COLOR_BACKGROUND_HOST} %M %n %k"
+    print "%K{$COLOR_BACKGROUND_HOST} %M %n %k"
   fi
 }
 
 segment_path() {
-  echo "%K{$COLOR_BACKGROUND_PATH} %~ %k"
+  print "%K{$COLOR_BACKGROUND_PATH} %~ %k"
 }
 
 segment_git() {
@@ -133,7 +133,7 @@ segment_git() {
   else
     bg_color="$COLOR_BACKGROUND_BRANCH_SYNCED"
   fi
-  echo "%K{$bg_color} ${ref}${state}${dirty} %k"
+  print "%K{$bg_color} ${ref}${state}${dirty} %k"
 }
 
 segment_java() {
@@ -142,13 +142,13 @@ segment_java() {
   fi
 
   local matched_file=false
-  if find . -maxdepth 1 \( -name "*.jar" -o -name "*.class" \) -type f -print -quit 2>/dev/null | grep -q .; then
+  if find . -maxdepth 1 \( -name "*.jar" -o -name "*.class" \) -type f -print -quit 2> /dev/null | grep -q .; then
     matched_file=true
   fi
 
   if [[ -f pom.xml || -f build.gradle || -f build.gradle.kts || -f gradle.properties || -f settings.gradle || $matched_file == true ]]; then
     local version=$(java -version 2>&1 | awk -F '"' '/version/ {print $2}')
-    echo "%K{$COLOR_BACKGROUND_JAVA} JAVA $version %k"
+    print "%K{$COLOR_BACKGROUND_JAVA} JAVA $version %k"
   fi
 }
 
@@ -158,13 +158,13 @@ segment_node() {
   fi
 
   local matched_file=false
-  if find . -maxdepth 1 \( -name "*.js" -o -name "*.ts" \) -type f -print -quit 2>/dev/null | grep -q .; then
+  if find . -maxdepth 1 \( -name "*.js" -o -name "*.ts" \) -type f -print -quit 2> /dev/null | grep -q .; then
     matched_file=true
   fi
 
   if [[ -f package.json || $matched_file == true ]]; then
     local version=$(node -v 2>&1 | awk -F 'v' '{print $2}')
-    echo "%K{$COLOR_BACKGROUND_NODE} NODE $version %k"
+    print "%K{$COLOR_BACKGROUND_NODE} NODE $version %k"
   fi
 
 }
@@ -175,30 +175,30 @@ segment_programming_language() {
 }
 
 segment_time() {
-  echo "%K{$COLOR_BACKGROUND_TIME} $(date +'%Y-%m-%d %H:%M:%S') %k"
+  print "%K{$COLOR_BACKGROUND_TIME} $(date +'%Y-%m-%d %H:%M:%S') %k"
 }
 
 segment_exit() {
   if [[ $last_exit_code -eq 0 ]]; then
     if [[ -n "$last_cmd_time" ]]; then
-      echo "%K{$COLOR_BACKGROUND_EXIT_CODE_SUCCESS} OK (${last_cmd_time}) %k"
+      print "%K{$COLOR_BACKGROUND_EXIT_CODE_SUCCESS} OK (${last_cmd_time}) %k"
     else
-      echo "%K{$COLOR_BACKGROUND_EXIT_CODE_SUCCESS} OK %k"
+      print "%K{$COLOR_BACKGROUND_EXIT_CODE_SUCCESS} OK %k"
     fi
   else
     if [[ -n "$last_cmd_time" ]]; then
-      echo "%K{$COLOR_BACKGROUND_EXIT_CODE_FAILURE} FAIL (${last_cmd_time}) %k"
+      print "%K{$COLOR_BACKGROUND_EXIT_CODE_FAILURE} FAIL (${last_cmd_time}) %k"
     else
-      echo "%K{$COLOR_BACKGROUND_EXIT_CODE_FAILURE} FAIL %k"
+      print "%K{$COLOR_BACKGROUND_EXIT_CODE_FAILURE} FAIL %k"
     fi
   fi
 }
 
 segment_last_char() {
   if [[ $UID -eq 0 ]]; then
-    echo "#"
+    print "#"
   else
-    echo "\$"
+    print "\$"
   fi
 }
 
